@@ -2,7 +2,6 @@ import { AudioLines } from "lucide-react";
 import { Asset } from "@/components/media/portfolio-media";
 import { BrandChip } from "./brand-chip";
 import { PersonalPhotos } from "./personal-photos";
-import { WordFillCopy } from "./word-fill-copy";
 
 const spotify = "https://open.spotify.com/user/9s2ec89uzqty1g1w2536skzv7";
 
@@ -28,21 +27,19 @@ const personalPhotos = [
 export function OffHours() {
   return (
     <section className="off-hours home-copy" aria-label="Outside of work">
-      <WordFillCopy>
-        <p>
-          Off-hours you&apos;ll catch me diving into all-day gaming, listening
-          to all kinds of house music on my{" "}
-          <BrandChip
-            kind="spotify"
-            mark={<AudioLines size={13} />}
-            href={spotify}
-          >
-            Spotify
-          </BrandChip>
-          , testing new baking recipes, going for a swim or practicing my golf
-          swing.
-        </p>
-      </WordFillCopy>
+      <p>
+        Off-hours you&apos;ll catch me diving into all-day gaming, listening to
+        all kinds of house music on my{" "}
+        <BrandChip
+          kind="spotify"
+          mark={<AudioLines size={13} />}
+          href={spotify}
+        >
+          Spotify
+        </BrandChip>
+        , testing new baking recipes, going for a swim or practicing my golf
+        swing.
+      </p>
       <PersonalPhotos>
         {personalPhotos.map(({ asset, alt }) => (
           <li key={asset}>

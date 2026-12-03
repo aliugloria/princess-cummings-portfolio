@@ -19,7 +19,7 @@ export function HomeIntro({
       <div className="intro-actions">
         <ReachOut href={contact} />
         <a
-          className="pill pill-secondary hero-cv"
+          className="pill pill-secondary"
           href={resume}
           target="_blank"
           rel="noreferrer"

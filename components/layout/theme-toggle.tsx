@@ -1,20 +1,17 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const reduceMotion = useReducedMotion();
 
   return (
-    <motion.button
+    <button
       type="button"
       className="theme-toggle"
       aria-label="Switch color theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      whileTap={reduceMotion ? undefined : { scale: 0.94 }}
     >
       <span className="theme-thumb">
         <Sun
@@ -30,6 +27,6 @@ export function ThemeToggle() {
           strokeWidth={1.5}
         />
       </span>
-    </motion.button>
+    </button>
   );
 }

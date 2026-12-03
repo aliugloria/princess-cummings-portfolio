@@ -17,7 +17,7 @@ export type ProjectCardProps = {
 
 export type ExpandedWorkTile = Omit<ProjectCardProps, "children"> & {
   key: string;
-  preview: (delay: number) => ReactNode;
+  preview: ReactNode;
 };
 
 export type ProjectScreen = { asset: string; alt: string };

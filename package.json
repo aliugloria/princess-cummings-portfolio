@@ -15,8 +15,6 @@
     "@fontsource/pt-sans": "^5.3.0",
     "@fontsource/pt-sans-narrow": "^5.3.0",
     "framer-motion": "^14.14.0",
-    "gsap": "^3.15.1",
-    "locomotive-scroll": "^5.1.1",
     "lucide-react": "^1.86.0",
     "next": "16.4.6",
     "next-themes": "^0.4.6",
@@ -30,7 +28,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "sass": "^1.108.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

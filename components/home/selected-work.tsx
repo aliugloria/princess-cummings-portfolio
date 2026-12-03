@@ -36,14 +36,13 @@ const dashboardSearch: ProjectScreen[] = [
     alt: "Search results for banks and recipients",
   },
 ];
+const findFood: ProjectScreen[] = [
+  { asset: "food-delivery-restaurant-list", alt: "Find Food restaurant list" },
+  { asset: "food-delivery-wince-food-menu", alt: "Wince Food restaurant menu" },
+  { asset: "food-delivery-restaurant-map", alt: "Find Food restaurant map" },
+];
 
-function PhoneStrip({
-  screens,
-  delay,
-}: {
-  screens: ProjectScreen[];
-  delay: number;
-}) {
+function PhoneStrip({ screens }: { screens: ProjectScreen[] }) {
   return (
     <div className="phone-strip">
       {screens.map(({ asset, alt }) => (
@@ -52,17 +51,16 @@ function PhoneStrip({
           asset={asset}
           alt={alt}
           sizes="(max-width: 640px) 27vw, 238px"
-          grainDelay={delay}
         />
       ))}
     </div>
   );
 }
 
-function WebsiteMockups({ delay }: { delay: number }) {
+function WebsiteMockups() {
   return (
     <div className="website-mockups">
-      <div className="website-phone" data-grain-mockup>
+      <div className="website-phone">
         <Asset
           asset="mockup-iphone-16-pro-angled-frame"
           sizes="(max-width: 640px) 17vw, 177px"
@@ -72,11 +70,10 @@ function WebsiteMockups({ delay }: { delay: number }) {
             asset="kuda-website-rebrand-mobile-business"
             alt="Kuda’s business site on mobile"
             sizes="(max-width: 640px) 15vw, 158px"
-            grainDelay={delay}
           />
         </div>
       </div>
-      <div className="website-display" data-grain-mockup>
+      <div className="website-display">
         <div className="website-shadow">
           <Asset
             asset="mockup-studio-display-shadow"
@@ -92,7 +89,6 @@ function WebsiteMockups({ delay }: { delay: number }) {
             asset="kuda-website-rebrand-desktop"
             alt="Kuda’s redesigned homepage on desktop"
             sizes="(max-width: 640px) 58vw, 626px"
-            grainDelay={delay}
           />
         </div>
       </div>
@@ -108,29 +104,36 @@ export function SelectedWork() {
         dates="2024 - 2026"
         href={caseStudyPath("kuda-rewards")}
       >
-        <PhoneStrip screens={rewards} delay={0} />
+        <PhoneStrip screens={rewards} />
       </ProjectCard>
       <ProjectCard
         title="Website Rebrand"
         dates="2026"
         href={caseStudyPath("kuda-website-rebrand")}
       >
-        <WebsiteMockups delay={0.06} />
+        <WebsiteMockups />
       </ProjectCard>
       <ProjectCard
         title="My year on kuda report"
         dates="2026, 2025, 2024"
         // href={caseStudyPath("kuda-year-in-review")}
       >
-        <PhoneStrip screens={yearInReview} delay={0.12} />
+        <PhoneStrip screens={yearInReview} />
       </ProjectCard>
-      <ProjectCard
-        title="Dashboard search"
-        dates="2025"
-        // href={caseStudyPath("kuda-dashboard-search")}
-      >
-        <PhoneStrip screens={dashboardSearch} delay={0.18} />
-      </ProjectCard>
+      <div className="selected-project-light">
+        <ProjectCard
+          title="Dashboard search"
+          dates="2025"
+          // href={caseStudyPath("kuda-dashboard-search")}
+        >
+          <PhoneStrip screens={dashboardSearch} />
+        </ProjectCard>
+      </div>
+      <div className="selected-project-dark">
+        <ProjectCard company="Find Food" title="Food Delivery" dates="2023">
+          <PhoneStrip screens={findFood} />
+        </ProjectCard>
+      </div>
     </>
   );
 }

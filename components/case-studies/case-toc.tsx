@@ -84,12 +84,7 @@ export default function CaseToc({ links }: { links: readonly TocLink[] }) {
   }, [activeId]);
 
   return (
-    <nav
-      ref={nav}
-      className="case-toc"
-      aria-label="On this page"
-      data-lenis-prevent
-    >
+    <nav ref={nav} className="case-toc" aria-label="On this page">
       {links.map(({ id, label }) => (
         <a
           key={id}

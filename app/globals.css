@@ -1,8 +1,6 @@
 @import "tailwindcss";
-@import "locomotive-scroll/locomotive-scroll.css";
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource/buenard/latin-400.css";
-@import "@fontsource/carlito/latin-700.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -17,7 +15,6 @@
 
   --font-sans: "Inter Variable", Arial, sans-serif;
   --font-serif: "Buenard", Georgia, serif;
-  --font-display: "Carlito", Arial, sans-serif;
 }
 
 @layer base {

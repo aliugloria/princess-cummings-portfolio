@@ -1,4 +1,4 @@
-import { BookOpen, Eye } from "lucide-react";
+import { ArrowUpRight, BookOpen, Eye } from "lucide-react";
 import type { ProjectCardProps } from "@/types/home";
 import { ProjectLink } from "./project-link";
 
@@ -16,7 +16,6 @@ export function ProjectCard({
     <article
       className={tile ? "project-card work-tile" : "project-card"}
       data-surface={tile?.surface}
-      data-grain-trigger
     >
       <div className="project-preview" aria-hidden="true">
         {children}
@@ -42,8 +41,14 @@ export function ProjectCard({
           </>
         )}
       </div>
-      {href && (
+      {href ? (
         <ProjectLink href={href} label={`View ${company} project: ${title}`} />
+      ) : (
+        !tile && (
+          <span className="project-unlinked-arrow" aria-hidden="true">
+            <ArrowUpRight size={17} strokeWidth={1.5} />
+          </span>
+        )
       )}
     </article>
   );

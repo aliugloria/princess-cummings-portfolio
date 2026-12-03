@@ -1,27 +1,10 @@
 "use client";
 
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { useRef } from "react";
 import type { ReactNode, ToggleEvent } from "react";
 
-// function WorkIndicator() {
-//   return (
-//     <span aria-hidden="true" className="work-indicator">
-//       <i />
-//       <i />
-//     </span>
-//   );
-// }
-
-function keepWorkHeadingInView(event: ToggleEvent<HTMLDetailsElement>) {
-  if (!event.currentTarget.open) return;
-
-  const section = event.currentTarget.closest(".selected-work");
-  if (!section) return;
-
-  const top = section.getBoundingClientRect().top;
-  if (top < 0 || top > window.innerHeight / 2) {
-    section.scrollIntoView({ block: "start", behavior: "instant" });
-  }
+function WorkIndicator() {
+  return <span className="work-indicator" aria-hidden="true" />;
 }
 
 export default function WorkSection({
@@ -31,8 +14,31 @@ export default function WorkSection({
   selected: ReactNode;
   all: ReactNode;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const disclosureRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
+  function handleToggle({ currentTarget }: ToggleEvent<HTMLDetailsElement>) {
+    const section = sectionRef.current;
+    if (!currentTarget.open || !section) return;
+
+    const top = section.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight / 2) {
+      section.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+
+  function expandFromBottom() {
+    const disclosure = disclosureRef.current;
+    if (!disclosure) return;
+
+    disclosure.open = true;
+    sectionRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    summaryRef.current?.focus({ preventScroll: true });
+  }
+
   return (
     <section
+      ref={sectionRef}
       id="selected-work"
       className="selected-work"
       aria-labelledby="selected-work-title"
@@ -42,28 +48,39 @@ export default function WorkSection({
           <span className="work-when-collapsed">Selected works</span>
           <span className="work-when-expanded">All work</span>
         </h2>
-        {/* <WorkIndicator /> */}
+        <WorkIndicator />
       </div>
-      <details className="work-disclosure" onToggle={keepWorkHeadingInView}>
-        <summary className="work-summary">
+      <details
+        ref={disclosureRef}
+        className="work-disclosure"
+        onToggle={handleToggle}
+      >
+        <summary ref={summaryRef} className="work-summary">
           <span className="pill pill-outline work-toggle">
-            <span className="work-when-collapsed">
-              See more{" "}
-              <ChevronDown aria-hidden="true" size={16} strokeWidth={1.65} />
-            </span>
-            <span className="work-when-expanded">
-              See less{" "}
-              <ChevronUp aria-hidden="true" size={16} strokeWidth={1.65} />
-            </span>
+            <span className="work-when-collapsed">See more</span>
+            <span className="work-when-expanded">See less</span>
           </span>
-          {/* <span className="work-more work-when-collapsed" aria-hidden="true">
-            <WorkIndicator />See all
-          </span> */}
         </summary>
-        <div className="all-work-grid">{all}</div>
-        <p className="all-work-note italic">More good things are coming...</p>
+        <div id="all-work-projects" className="all-work-grid">
+          {all}
+        </div>
+        <p className="work-footer all-work-note">
+          More good things are coming...
+        </p>
       </details>
       <div className="project-list work-selected">{selected}</div>
+      <div className="work-footer work-when-collapsed">
+        <WorkIndicator />
+        <button
+          type="button"
+          className="pill pill-outline work-toggle"
+          aria-controls="all-work-projects"
+          aria-expanded={false}
+          onClick={expandFromBottom}
+        >
+          See more
+        </button>
+      </div>
     </section>
   );
 }

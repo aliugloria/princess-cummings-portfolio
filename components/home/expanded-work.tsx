@@ -11,24 +11,22 @@ function phone(
   alt: string,
   device: "iphone" | "athena" = "iphone",
 ) {
-  return function renderPhone(delay: number) {
-    return (
-      <PhoneMockup
-        asset={asset}
-        alt={alt}
-        sizes={phoneSizes}
-        grainDelay={delay}
-        frame={
-          device === "athena"
-            ? "mockup-iphone-14-pro-deep-purple-frame"
-            : undefined
-        }
-        className={
-          device === "athena" ? "work-phone work-phone-athena" : "work-phone"
-        }
-      />
-    );
-  };
+  return (
+    <PhoneMockup
+      asset={asset}
+      alt={alt}
+      sizes={phoneSizes}
+
+      frame={
+        device === "athena"
+          ? "mockup-iphone-14-pro-deep-purple-frame"
+          : undefined
+      }
+      className={
+        device === "athena" ? "work-phone work-phone-athena" : "work-phone"
+      }
+    />
+  );
 }
 
 function DevicePreview({
@@ -37,20 +35,18 @@ function DevicePreview({
   screen,
   alt,
   accessory,
-  delay,
 }: {
   kind: "display" | "laptop" | "sonar" | "sonar-dex" | "serv";
   frame: string;
   screen: string;
   alt: string;
   accessory?: string;
-  delay: number;
 }) {
   return (
-    <div className={`work-device work-device-${kind}`} data-grain-mockup>
+    <div className={`work-device work-device-${kind}`}>
       <Asset asset={frame} sizes={tileSizes} />
       <div className="work-device-screen">
-        <Asset asset={screen} alt={alt} sizes={tileSizes} grainDelay={delay} />
+        <Asset asset={screen} alt={alt} sizes={tileSizes} />
       </div>
       {accessory && (
         <div className="work-device-accessory">
@@ -77,9 +73,8 @@ const work: ExpandedWorkTile[] = [
     href: caseStudyPath("kuda-website-rebrand"),
     title: "Website rebrand on desktop",
     tile: { label: "Kuda · Website" },
-    preview: (delay) => (
+    preview: (
       <DevicePreview
-        delay={delay}
         kind="display"
         frame="mockup-studio-display-frame"
         screen="kuda-website-rebrand-desktop"
@@ -101,9 +96,8 @@ const work: ExpandedWorkTile[] = [
     company: "Sonar watch",
     title: "Solana home screen",
     tile: { label: "Sonar watch", kind: "visual", surface: "sonar" },
-    preview: (delay) => (
+    preview: (
       <DevicePreview
-        delay={delay}
         kind="sonar"
         frame="mockup-galaxy-tab-s8-ultra-frame"
         screen="sonar-solana-home-screen"
@@ -149,9 +143,8 @@ const work: ExpandedWorkTile[] = [
     href: caseStudyPath("kuda-website-rebrand"),
     title: "Website rebrand on laptop",
     tile: { label: "Kuda · Website" },
-    preview: (delay) => (
+    preview: (
       <DevicePreview
-        delay={delay}
         kind="laptop"
         frame="mockup-macbook-pro-14-frame"
         screen="kuda-website-rebrand-laptop-spend"
@@ -185,9 +178,8 @@ const work: ExpandedWorkTile[] = [
     company: "Swapbox",
     title: "Mobile app",
     tile: { label: "Swapbox", kind: "visual", surface: "swapbox" },
-    preview: (delay) => (
+    preview: (
       <Asset
-        grainDelay={delay}
         asset="swapbox-mobile-app-collage"
         alt="Swapbox mobile app screens"
         sizes={tileSizes}
@@ -233,9 +225,8 @@ const work: ExpandedWorkTile[] = [
     company: "Serv",
     title: "Sales analytics dashboard",
     tile: { label: "Serv", kind: "visual", surface: "serv" },
-    preview: (delay) => (
+    preview: (
       <DevicePreview
-        delay={delay}
         kind="serv"
         frame="mockup-ipad-mini-frame"
         screen="sales-analytics-dashboard"
@@ -250,9 +241,8 @@ const work: ExpandedWorkTile[] = [
     company: "Sonar watch",
     title: "Serum DEX manager",
     tile: { label: "Sonar watch", kind: "visual", surface: "sonar-dex" },
-    preview: (delay) => (
+    preview: (
       <DevicePreview
-        delay={delay}
         kind="sonar-dex"
         frame="mockup-ipad-angled-frame"
         screen="sonar-serum-dex-manager"
@@ -276,9 +266,8 @@ const work: ExpandedWorkTile[] = [
     company: "Kippa",
     title: "Business registration website",
     tile: { label: "Kippa", kind: "visual", surface: "kippa" },
-    preview: (delay) => (
+    preview: (
       <Asset
-        grainDelay={delay}
         asset="kippa-website-collage"
         alt="Kippa business registration website screens"
         sizes={tileSizes}
@@ -302,9 +291,8 @@ const work: ExpandedWorkTile[] = [
     company: "Axia Africa",
     title: "Website",
     tile: { label: "Axia Africa", kind: "visual", surface: "axia" },
-    preview: (delay) => (
+    preview: (
       <Asset
-        grainDelay={delay}
         asset="axia-africa-website-collage"
         alt="Axia Africa website screens"
         sizes={tileSizes}
@@ -324,9 +312,9 @@ const work: ExpandedWorkTile[] = [
 ];
 
 export default function ExpandedWork() {
-  return work.map(({ key, preview, ...card }, index) => (
+  return work.map(({ key, preview, ...card }) => (
     <ProjectCard key={key} {...card}>
-      {preview((index % 3) * 0.06)}
+      {preview}
     </ProjectCard>
   ));
 }
