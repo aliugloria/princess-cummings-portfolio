@@ -8,7 +8,7 @@ export function HomeHeader() {
       <div className="home-identity">
         <span className="identity-avatar">
           <Asset
-            asset="princess-cummings-profile-portrait-small"
+            asset="princess-cummings-profile-portrait-cropped"
             sizes="36px"
           />
         </span>

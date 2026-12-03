@@ -29,12 +29,14 @@ const phones = (
   images: CaseImage[],
   caption?: string,
   notes?: CaseNote[],
+  frame?: string,
 ): CaseBlock => ({
   kind: "figure",
   layout: "phones",
   images,
   caption,
   notes,
+  frame,
 });
 const plus = image(
   "kuda-rewards-plus",
@@ -210,6 +212,7 @@ const rewards: CaseStudy = {
               curve: "down",
             },
           ],
+          "mockup-iphone-14-pro-deep-purple-frame",
         ),
       ],
     },
@@ -237,8 +240,8 @@ const rewards: CaseStudy = {
         ]),
         phones(
           [
-            image("premium-v2-history", "Premium coin history"),
             image("premium-v2-offers", "Premium partner offers"),
+            image("premium-v2-history", "Premium coin history"),
           ],
           "History and Offers",
         ),
@@ -346,11 +349,11 @@ const rewards: CaseStudy = {
           "With cashback available, Pay a bill takes the customer straight to the Pay screen.",
         ]),
         phones([
-          image("cashback-empty-wallet", "Reward wallet with an empty balance"),
           image(
             "cashback-funded-wallet",
             "Reward wallet with cashback available",
           ),
+          image("cashback-empty-wallet", "Reward wallet with an empty balance"),
         ]),
       ],
     },

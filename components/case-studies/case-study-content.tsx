@@ -17,7 +17,7 @@ function Content({
   switch (block.kind) {
     case "paragraph":
       return (
-        <p className="font-geist font-light text-secondary">
+        <p>
           {typeof block.text === "string"
             ? block.text
             : block.text.map((part, index) => (
@@ -36,7 +36,7 @@ function Content({
     case "list": {
       const List = block.ordered ? "ol" : "ul";
       return (
-        <List>
+        <List role={block.ordered ? undefined : "list"}>
           {block.items.map((item) => (
             <li key={item}>{item}</li>
           ))}

@@ -77,6 +77,12 @@ function WebsiteMockups({ delay }: { delay: number }) {
         </div>
       </div>
       <div className="website-display" data-grain-mockup>
+        <div className="website-shadow">
+          <Asset
+            asset="mockup-studio-display-shadow"
+            sizes="(max-width: 640px) 56vw, 615px"
+          />
+        </div>
         <Asset
           asset="mockup-studio-display-frame"
           sizes="(max-width: 640px) 62vw, 664px"

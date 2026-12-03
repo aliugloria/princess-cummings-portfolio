@@ -15,7 +15,10 @@ const personalPhotos = [
     asset: "about-golf-course-view",
     alt: "A sunny view across the golf course",
   },
-  { asset: "about-pink-top-close-up", alt: "Princess in a pink top" },
+  {
+    asset: "about-pink-top-seated-portrait-cropped",
+    alt: "Princess in a pink top",
+  },
   {
     asset: "about-purple-dress-seated-portrait",
     alt: "Princess wearing a purple dress",
@@ -26,7 +29,7 @@ export function OffHours() {
   return (
     <section className="off-hours home-copy" aria-label="Outside of work">
       <WordFillCopy>
-        <p className="font-geist font-light">
+        <p>
           Off-hours you&apos;ll catch me diving into all-day gaming, listening
           to all kinds of house music on my{" "}
           <BrandChip

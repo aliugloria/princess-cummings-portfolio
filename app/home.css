@@ -35,7 +35,6 @@
   flex: none;
   overflow: hidden;
   border-radius: 50%;
-  border: 2px solid #cabff5;
 }
 
 .identity-avatar img {
@@ -394,7 +393,7 @@
     --grain-frame-opacity: 0;
   }
 
-  [data-grain-mockup] > :is(img, .work-device-accessory) {
+  [data-grain-mockup] > :is(img, .work-device-accessory, .website-shadow) {
     opacity: var(--grain-frame-opacity);
   }
 }
@@ -456,6 +455,14 @@
   position: absolute;
   inset: 2.7% 3.6% auto 2%;
   height: 71.55%;
+}
+
+.website-shadow {
+  position: absolute;
+  top: 96.3%;
+  left: -21.4%;
+  width: 92.5%;
+  aspect-ratio: 3548 / 292;
 }
 
 .work-more {

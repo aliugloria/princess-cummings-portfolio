@@ -10,6 +10,7 @@ type CaseFigure = {
   aspect?: number;
   caption?: string;
   notes?: readonly CaseNote[];
+  frame?: string;
 } & (
   | {
       layout: "phones" | "badges" | "artwork" | "offering" | "design-board";

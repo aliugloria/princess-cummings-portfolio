@@ -53,6 +53,7 @@ export function CaseFigure({
 }) {
   const base = `/images/case-studies/${slug}`;
   const paired = block.layout === "website-devices" && Boolean(block.mobile);
+  const phoneFrame = block.frame ?? frame;
 
   return (
     <figure className={`case-figure${hero ? " case-hero" : ""}`}>
@@ -60,6 +61,12 @@ export function CaseFigure({
         <div
           className={`case-art case-art-${block.layout}${paired ? " case-website-paired" : ""}`}
           data-count={"images" in block ? block.images.length : undefined}
+          data-phone-frame={block.layout === "phones" ? block.frame : undefined}
+          data-website-mobile={
+            paired && block.layout === "website-devices"
+              ? block.mobile?.asset
+              : undefined
+          }
           style={block.aspect ? { aspectRatio: block.aspect } : undefined}
         >
           {block.layout === "website-devices" ? (
@@ -73,6 +80,7 @@ export function CaseFigure({
                     ? "mockup-studio-display-frame"
                     : "studio-display-front"
                 }
+                shadow={paired}
                 sizes={
                   hero
                     ? "(max-width: 640px) 60vw, 664px"
@@ -84,7 +92,11 @@ export function CaseFigure({
                   base={base}
                   kind="phone"
                   image={block.mobile}
-                  frame="mockup-iphone-16-pro-angled-frame"
+                  frame={
+                    hero
+                      ? "mockup-iphone-16-pro-angled-frame"
+                      : "mockup-iphone-16-pro-front-frame"
+                  }
                   sizes="(max-width: 750px) 22vw, 180px"
                 />
               )}
@@ -94,15 +106,15 @@ export function CaseFigure({
               <div
                 key={asset}
                 className={
-                  frame && block.layout === "phones"
+                  phoneFrame && block.layout === "phones"
                     ? "case-image has-device-frame"
                     : "case-image"
                 }
                 style={aspect ? { aspectRatio: aspect } : undefined}
               >
-                {frame && block.layout === "phones" && (
+                {phoneFrame && block.layout === "phones" && (
                   <Image
-                    src={`${base}/${frame}.webp`}
+                    src={`${base}/${phoneFrame}.webp`}
                     alt=""
                     fill
                     sizes="(max-width: 640px) 28vw, 238px"
@@ -146,15 +158,30 @@ function WebsiteDevice({
   image,
   kind,
   sizes,
+  shadow = false,
 }: {
   base: string;
   frame: string;
   image: { asset: string; alt: string };
   kind: "display" | "phone";
   sizes: string;
+  shadow?: boolean;
 }) {
   return (
-    <div className={`case-website-device case-website-${kind}`}>
+    <div
+      className={`case-website-device case-website-${kind}`}
+      data-device-frame={frame}
+    >
+      {shadow && (
+        <div className="case-website-shadow">
+          <Image
+            src={`${base}/mockup-studio-display-shadow.webp`}
+            alt=""
+            fill
+            sizes={sizes}
+          />
+        </div>
+      )}
       <Image src={`${base}/${frame}.webp`} alt="" fill sizes={sizes} />
       <div className="case-website-screen">
         <Image

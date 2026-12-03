@@ -1,14 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { TocLink } from "@/types/case-studies";
 
 export default function CaseToc({ links }: { links: readonly TocLink[] }) {
   const nav = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState(links[0]?.id);
-  const highlightId = useId();
-  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const sections = links
@@ -87,11 +84,10 @@ export default function CaseToc({ links }: { links: readonly TocLink[] }) {
   }, [activeId]);
 
   return (
-    <motion.nav
+    <nav
       ref={nav}
       className="case-toc"
       aria-label="On this page"
-      layoutScroll
       data-lenis-prevent
     >
       {links.map(({ id, label }) => (
@@ -100,17 +96,9 @@ export default function CaseToc({ links }: { links: readonly TocLink[] }) {
           href={`#${id}`}
           aria-current={id === activeId ? "location" : undefined}
         >
-          {id === activeId && (
-            <motion.span
-              aria-hidden="true"
-              className="case-toc-highlight"
-              layoutId={reducedMotion ? undefined : highlightId}
-              transition={{ layout: { duration: 0.24, ease: "easeOut" } }}
-            />
-          )}
-          <span className="case-toc-label font-normal">{label}</span>
+          {label}
         </a>
       ))}
-    </motion.nav>
+    </nav>
   );
 }

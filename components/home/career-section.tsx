@@ -13,7 +13,7 @@ export function CareerSection() {
         />
       </div>
       <WordFillCopy>
-        <p className="font-geist font-light">
+        <p>
           Heyy! so about my career, i&apos;m currently working at{" "}
           <BrandChip kind="kuda" mark="K">
             Kuda
@@ -25,7 +25,7 @@ export function CareerSection() {
           Kuda&apos; yearly reports.
         </p>
 
-        <p className="font-geist font-light">
+        <p>
           My previous work experiences was at{" "}
           <BrandChip
             kind="dro"
