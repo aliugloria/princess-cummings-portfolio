@@ -26,7 +26,9 @@ export function OffHours() {
   return (
     <section className="off-hours home-copy" aria-label="Outside of work">
       <WordFillCopy>
-        <p className="font-geist font-light">
+        <p 
+        // className="font-geist font-light"
+        >
           Off-hours you&apos;ll catch me diving into all-day gaming, listening
           to all kinds of house music on my{" "}
           <BrandChip

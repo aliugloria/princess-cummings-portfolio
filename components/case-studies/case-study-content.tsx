@@ -17,7 +17,9 @@ function Content({
   switch (block.kind) {
     case "paragraph":
       return (
-        <p className="font-geist font-light text-secondary">
+        <p 
+        // className="font-geist font-light text-secondary"
+        >
           {typeof block.text === "string"
             ? block.text
             : block.text.map((part, index) => (

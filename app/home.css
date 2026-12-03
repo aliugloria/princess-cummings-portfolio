@@ -105,7 +105,7 @@
 
 .home-intro p {
   max-width: 625px;
-  /* color: var(--muted); */
+  color: var(--muted);
   font-size: 24px;
   line-height: 1.29;
 }

@@ -10,7 +10,9 @@ export function HomeIntro({
 }) {
   return (
     <section className="home-intro home-narrow" aria-label="Introduction">
-      <p className="font-geist font-light">
+      <p 
+      // className="font-geist font-light"
+      >
         Senior Product Designer with 5+ years in consumer mobile and web app,
         designing lovable, data-driven experiences across fintech, health-tech,
         SaaS and complex products systems.
