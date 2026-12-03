@@ -398,15 +398,14 @@
 
 .website-phone {
   position: absolute;
-  inset: 36.9% auto 4.3% 10.5%;
+  inset: auto auto 4.25% 10.52%;
   width: 15.84%;
+  aspect-ratio: 1298 / 3086;
 }
 
 .website-phone-screen {
   position: absolute;
-  inset: 2.8% 2.5% 1.7% 8.9%;
-  overflow: hidden;
-  border-radius: 16% / 7%;
+  inset: var(--angled-iphone-screen-inset);
 }
 
 .website-display {
@@ -700,10 +699,19 @@ a.brand-chip:hover {
   }
 }
 
-.personal-photos img {
-  padding: clamp(4px, 1vw, 12px);
+.personal-photo-crop {
+  position: absolute;
+  inset: clamp(4px, 1vw, 12px);
+  overflow: hidden;
   border-radius: inherit;
-  object-fit: cover;
+}
+
+.personal-photo-crop img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  height: auto;
 }
 
 .home-footer {

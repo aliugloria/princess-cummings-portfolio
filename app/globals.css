@@ -33,6 +33,7 @@
     --secondary: light-dark(#8f8e8e, #aeaeae);
     --accent: light-dark(#765ee8, #a994ff);
     --on-accent: light-dark(#fff, #191327);
+    --angled-iphone-screen-inset: 1.33% 2.23% 1.07% 9.09%;
   }
 
   :root::-webkit-scrollbar {

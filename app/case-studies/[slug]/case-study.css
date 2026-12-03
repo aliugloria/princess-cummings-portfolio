@@ -543,7 +543,8 @@
 
 .case-website-phone[data-device-frame="mockup-iphone-16-pro-angled-frame"]
   .case-website-screen {
-  inset: 1.17% 2.45% 1.17% 8.9%;
+  inset: var(--angled-iphone-screen-inset);
+  border-radius: 0;
 }
 
 .case-art[data-website-mobile="fee-comparison-mobile"] .case-website-display {
