@@ -632,7 +632,7 @@ a.brand-chip:hover {
 }
 
 .project-gallery {
-  --gallery-width: min(608px, 82vw);
+  --gallery-width: min(588px, 82vw);
   --gallery-gap: clamp(14px, 2.8vw, 40px);
   position: relative;
 }
@@ -694,105 +694,100 @@ a.brand-chip:hover {
 
 .gallery-card {
   position: relative;
+  flex: none;
   width: var(--gallery-width);
-  aspect-ratio: 608 / 500;
+  aspect-ratio: 588 / 500;
   overflow: hidden;
   border-radius: 30px;
-  background: #1a1c24;
+  background: #1b1d24;
+}
+
+.gallery-image,
+.gallery-athena-phone,
+.gallery-athena-brand {
+  position: absolute;
+}
+
+.gallery-image img,
+.gallery-swapbox img,
+.gallery-analytics img {
+  object-fit: cover;
+}
+
+.gallery-athena {
+  container-type: inline-size;
+  background: #010e01;
+}
+
+.gallery-athena-phone {
+  transform-origin: top left;
+  rotate: -0.33deg;
+}
+
+.gallery-athena-phone .phone {
+  height: 100%;
+}
+
+.gallery-athena-phone .phone-screen {
+  inset: 2.2% 4.3%;
+}
+
+.gallery-athena-brand {
+  top: 6.8%;
+  left: 6.29%;
+  display: grid;
+  width: 25.51%;
+  gap: 0.4cqw;
+  color: #fff;
+}
+
+.gallery-athena-brand strong {
+  font:
+    700 5.04cqw / 1.28 "PT Sans Narrow",
+    sans-serif;
+}
+
+.gallery-athena-brand strong span {
+  color: #78eb50;
+}
+
+.gallery-athena-rule {
+  height: 0.47cqw;
+  background: linear-gradient(
+    to right,
+    #78eb50 74.75%,
+    transparent 74.75% 75.67%,
+    #78eb50 75.67% 89.57%,
+    transparent 89.57% 90.5%,
+    #78eb50 90.5% 95.44%,
+    transparent 95.44% 96.37%,
+    #78eb50 96.37% 98.84%,
+    transparent 98.84%
+  );
+}
+
+.gallery-athena-subtitle {
+  margin-top: 0.4cqw;
+  color: rgb(255 255 255 / 42%);
+  font:
+    400 1.89cqw / 1.25 "PT Sans",
+    sans-serif;
+}
+
+.gallery-swapbox {
+  width: calc(var(--gallery-width) * 607 / 588);
+  aspect-ratio: 607 / 500;
+  background: #83115e;
+}
+
+.gallery-analytics {
+  background: #262626;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-card {
     width: 100%;
   }
-}
-
-.gallery-swapbox {
-  background: #83115e;
-}
-
-.gallery-swapbox img {
-  object-fit: cover;
-}
-
-.sonar-tablet,
-.dex-tablet,
-.analytics-tablet {
-  position: absolute;
-  inset: 7% -4% 5% -5%;
-}
-
-.sonar-screen,
-.dex-screen,
-.analytics-screen {
-  position: absolute;
-  inset: 2.6% 3% 3.3%;
-}
-
-.sonar-tablet img,
-.dex-tablet img,
-.analytics-tablet img,
-.sonar-pen img {
-  object-fit: fill;
-}
-
-.sonar-pen {
-  position: absolute;
-  inset: auto 14% 4% 36%;
-  aspect-ratio: 2113 / 357;
-  transform: rotate(3deg);
-}
-
-.gallery-sonar-dex {
-  background: radial-gradient(ellipse at 6% 2%, #283470, #1a1c24 47%);
-}
-
-.dex-tablet {
-  inset: 13% -12% -3% -5%;
-}
-
-.dex-screen {
-  inset: 3% 2.9% 3.6%;
-}
-
-.gallery-analytics {
-  background: #e9e8ed;
-}
-
-.analytics-tablet {
-  inset: 14% 5% 10%;
-}
-
-.analytics-screen {
-  inset: 2.5% 2.9% 4.5%;
-}
-
-.gallery-smart-home {
-  background: #222631;
-}
-
-.gallery-phones {
-  position: absolute;
-  inset: 13% 7% auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5%;
-}
-
-.gallery-phones > div {
-  position: relative;
-  aspect-ratio: 1736 / 3528;
-}
-
-.gallery-phones > div:nth-child(2) {
-  margin-top: 11%;
-}
-
-.gallery-phones span {
-  position: absolute;
-  inset: 2.2% 4.3%;
-  overflow: hidden;
-  border-radius: 15% / 7%;
 }
 
 .off-hours {
